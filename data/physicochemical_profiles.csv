@@ -1,0 +1,7 @@
+Compound,MW (Da),cLogP,HBD,HBA,TPSA (A2),QED,Lipinski (viol),Veber
+Allicin,162.28,1.76,0,2,17.1,0.452,0,Pass
+EGCG,458.38,2.23,8,11,197.4,0.212,2,Fail
+Quercetin,302.24,1.99,5,7,131.4,0.434,0,Pass
+Raltitrexed,458.5,1.98,4,7,152.7,0.38,0,Fail
+BIBR1532,331.37,4.58,2,2,66.4,0.688,0,Pass
+Zidovudine,267.25,-0.2,2,6,133.1,0.445,0,Pass
