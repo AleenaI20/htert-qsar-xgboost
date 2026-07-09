@@ -94,6 +94,8 @@ Additionally, the ChEMBL query returns 872 raw records in the current ChEMBL rel
 
 The y-scrambling null distribution (reproduction: mean R²=−0.041±0.047; paper: −0.390±0.072) differs due to the reduced descriptor set, but both confirm a genuine SAR (reproduction p=0.000, paper p=0.020). True-label test R² (reproduction: 0.546, paper: 0.533) is within expected variance from hyperparameter retuning with the different feature set.
 
+Prospective predictions differ from Table 1 due to the different descriptor set and model. Domain assignments agree for 5/6 compounds. Raltitrexed domain status differs (reproduction: In at threshold 0.272; paper: Out at threshold 0.31) due to different training compound fingerprint distributions. Core conclusions: allicin out-of-domain, quercetin and zidovudine most balanced in-domain candidates, are reproduced.
+
 ---
 
 ## Data Sources
