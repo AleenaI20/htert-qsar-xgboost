@@ -92,6 +92,8 @@ This version difference shifts the benchmark winner from XGBoost (CV R²=0.549 i
 
 Additionally, the ChEMBL query returns 872 raw records in the current ChEMBL release versus 1,017 in the original analysis (ChEMBL release 37), reflecting new records added since the original query date. After filtering and standardisation, both queries yield the identical 616-compound curated dataset with matching pIC50 statistics.
 
+The y-scrambling null distribution (reproduction: mean R²=−0.041±0.047; paper: −0.390±0.072) differs due to the reduced descriptor set, but both confirm a genuine SAR (reproduction p=0.000, paper p=0.020). True-label test R² (reproduction: 0.546, paper: 0.533) is within expected variance from hyperparameter retuning with the different feature set.
+
 ---
 
 ## Data Sources
