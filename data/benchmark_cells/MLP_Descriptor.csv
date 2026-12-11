@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+MLP,Descriptor,0.1607878768413709,0.2119804762045681,60,5,"{""model__learning_rate_init"": 0.0005, ""model__hidden_layer_sizes"": [128, 64], ""model__alpha"": 0.1, ""model__activation"": ""relu""}"

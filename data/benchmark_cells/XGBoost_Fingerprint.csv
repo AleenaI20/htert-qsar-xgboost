@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+XGBoost,Fingerprint,0.497371544091855,0.06529445713249261,60,5,"{""subsample"": 0.6, ""reg_lambda"": 10, ""reg_alpha"": 1.0, ""n_estimators"": 300, ""min_child_weight"": 1, ""max_depth"": 3, ""learning_rate"": 0.1, ""colsample_bytree"": 0.7}"

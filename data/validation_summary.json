@@ -1,0 +1,40 @@
+{
+  "algorithm": "XGBoost",
+  "features": "Union",
+  "best_params": {
+    "subsample": 0.7,
+    "reg_lambda": 1,
+    "reg_alpha": 0,
+    "n_estimators": 500,
+    "min_child_weight": 3,
+    "max_depth": 7,
+    "learning_rate": 0.01,
+    "colsample_bytree": 1.0
+  },
+  "nested_cv": {
+    "R2_mean": 0.5252243075819242,
+    "R2_std": 0.05388838618552128,
+    "RMSE_mean": 0.5884218584865802,
+    "RMSE_std": 0.0633476705433095,
+    "MAE_mean": 0.432077563832474,
+    "MAE_std": 0.047738574225763226
+  },
+  "held_out": {
+    "R2": 0.5397354291405826,
+    "RMSE": 0.5031956598118018,
+    "MAE": 0.4025734743392116
+  },
+  "shrinkage_slope": 0.573934869672675,
+  "yscramble_fixed": {
+    "n_permutations": 1000,
+    "permuted_R2_mean": -0.2754132674040247,
+    "permuted_R2_std": 0.11474636163615397,
+    "n_exceeding_true": 0,
+    "p_value": 0.000999000999000999,
+    "p_formula": "(1 + n_exceed) / (n_perm + 1)"
+  },
+  "importance_share_percent": {
+    "Descriptor": 67.6,
+    "Fingerprint bit": 32.4
+  }
+}

@@ -1,7 +1,7 @@
-Compound,Pred_pIC50,Pred_IC50_nM,Max_Tanimoto,Domain
-BIBR1532,5.77,1707.4,0.62,In
-Zidovudine,5.31,4943.4,0.45,In
-Raltitrexed,5.32,4766.7,0.32,In
-Allicin,5.69,2057.9,0.19,Out
-EGCG,5.93,1183.9,1.0,In
-Quercetin,6.11,774.6,0.44,In
+Compound,CID,Class,Pred_pIC50,Pred_IC50_nM,Measured_pIC50,Max_Tanimoto,Domain_p5,Prediction_basis,Domain_p10,Domain_p20
+Allicin,65036,Natural organosulfur,6.07,846.4,,0.27,Out,production model,Out,Out
+Quercetin,5280343,Natural flavonoid,6.01,985.2,,0.44,In,production model,Out,Out
+EGCG,65064,Natural polyphenol,5.39,4041.3,5.98,1.0,In (training),out-of-fold,In (training),In (training)
+Raltitrexed,135400182,Antifolate (FDA-approved),5.37,4264.5,,0.24,Out,production model,Out,Out
+Zidovudine,35370,NRTI (FDA-approved),5.36,4361.4,,0.45,In,production model,Out,Out
+BIBR1532,9927531,Non-nucleoside synthetic,5.12,7518.9,6.55,1.0,In (training),out-of-fold,In (training),In (training)

@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+SVR,Fingerprint,0.4869235761888403,0.03342855449551486,60,5,"{""model__kernel"": ""rbf"", ""model__gamma"": 0.0001, ""model__epsilon"": 0.05, ""model__C"": 10}"

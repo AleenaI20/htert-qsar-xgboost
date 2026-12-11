@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+MLP,Fingerprint,-0.17444680368485063,0.07909825213864836,60,5,"{""model__learning_rate_init"": 0.001, ""model__hidden_layer_sizes"": [256, 128], ""model__alpha"": 1e-05, ""model__activation"": ""relu""}"

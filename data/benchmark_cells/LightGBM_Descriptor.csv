@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+LightGBM,Descriptor,0.5227397170100262,0.03187564876467215,60,5,"{""subsample"": 0.9, ""reg_lambda"": 10, ""reg_alpha"": 0.5, ""num_leaves"": 31, ""n_estimators"": 500, ""min_child_samples"": 20, ""max_depth"": 8, ""learning_rate"": 0.1, ""colsample_bytree"": 0.6}"

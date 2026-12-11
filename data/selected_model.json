@@ -1,0 +1,16 @@
+{
+  "algorithm": "XGBoost",
+  "features": "Union",
+  "cv_r2_mean": 0.5441374085923126,
+  "cv_r2_std": 0.06215010568963677,
+  "best_params": {
+    "subsample": 0.7,
+    "reg_lambda": 1,
+    "reg_alpha": 0,
+    "n_estimators": 500,
+    "min_child_weight": 3,
+    "max_depth": 7,
+    "learning_rate": 0.01,
+    "colsample_bytree": 1.0
+  }
+}

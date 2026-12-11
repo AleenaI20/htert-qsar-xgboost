@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+MLP,Union,-0.4487279412121287,0.2503475464797256,60,5,"{""model__learning_rate_init"": 0.001, ""model__hidden_layer_sizes"": [256, 128], ""model__alpha"": 0.1, ""model__activation"": ""relu""}"
