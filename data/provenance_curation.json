@@ -1,0 +1,51 @@
+{
+  "run_utc": "2026-11-27T22:38:21.159722+00:00",
+  "chembl_release": "ChEMBL_37",
+  "chembl_status_endpoint": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "target_chembl_id": "CHEMBL2916",
+  "audit_trail": {
+    "raw records retrieved": {
+      "n_records": 1017,
+      "note": "standard_type=IC50 only"
+    },
+    "after exact relation (=)": {
+      "n_records": 872,
+      "note": "censored > and < removed"
+    },
+    "after nM units": {
+      "n_records": 870,
+      "note": ""
+    },
+    "after numeric positive value": {
+      "n_records": 870,
+      "note": ""
+    },
+    "after non-null SMILES": {
+      "n_records": 870,
+      "note": ""
+    },
+    "after data-validity flag removed": {
+      "n_records": 863,
+      "note": ""
+    },
+    "after standardisation": {
+      "n_records": 863,
+      "note": "0 failed to parse"
+    },
+    "unique compounds after aggregation": {
+      "n_records": 616,
+      "note": ""
+    }
+  },
+  "n_distinct_assays": 146,
+  "n_distinct_documents": 78
+}

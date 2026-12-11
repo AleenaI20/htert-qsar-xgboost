@@ -1,0 +1,24 @@
+{
+  "rdkit_version": "2026.09.3",
+  "morgan_radius": 2,
+  "morgan_nbits": 2048,
+  "n_descriptors_total": 217,
+  "n_descriptors_retained": 204,
+  "dropped_nonfinite": [
+    "MaxPartialCharge",
+    "MinPartialCharge",
+    "MaxAbsPartialCharge",
+    "MinAbsPartialCharge",
+    "BCUT2D_MWHI",
+    "BCUT2D_MWLOW",
+    "BCUT2D_CHGHI",
+    "BCUT2D_CHGLO",
+    "BCUT2D_LOGPHI",
+    "BCUT2D_LOGPLOW",
+    "BCUT2D_MRHI",
+    "BCUT2D_MRLOW"
+  ],
+  "union_dimension": 2252,
+  "n_compounds": 616,
+  "n_murcko_scaffolds": 270
+}

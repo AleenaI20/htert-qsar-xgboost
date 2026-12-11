@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+SVR,Descriptor,0.5117841173728065,0.060125783254733854,60,5,"{""model__kernel"": ""rbf"", ""model__gamma"": ""auto"", ""model__epsilon"": 0.05, ""model__C"": 10}"

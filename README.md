@@ -1,120 +1,134 @@
 # hTERT Telomerase Inhibitor QSAR Model
 
-Reproduction code and curated dataset for:
+Code and curated dataset for:
 
-**"A Machine Learning QSAR Model for Predicting hTERT Telomerase Inhibitor Potency: ChEMBL Dataset Curation, Algorithm Benchmarking, and Prospective Application to Natural and Synthetic Anticancer Compounds"**
+**"A Machine Learning QSAR Model for Predicting hTERT Telomerase Inhibitor Potency: ChEMBL Dataset Curation, Algorithm Benchmarking, and Model-Based Prioritisation of Natural and Synthetic Anticancer Compounds"**
 
-Aleena Iraqui & Hoang Nam Dang (2026)  
-ChemRxiv preprint DOI: [10.26434/chemrxiv.15005669/v2](https://doi.org/10.26434/chemrxiv.15005669/v2)
+Aleena Iraqui and Hoang Nam Dang (2026)
+ChemRxiv preprint: [10.26434/chemrxiv.15005669/v2](https://doi.org/10.26434/chemrxiv.15005669/v2)
+
+> **Status.** This repository holds the revised analysis prepared for peer
+> review. The entire pipeline was re-executed in a single version-pinned
+> environment, so every number in the manuscript comes from one documented run.
+> `environment.yml` and `requirements-lock.txt` record that environment exactly.
 
 ---
 
-## Repository Contents
+## Contents
 
-| File | Description |
+| File | Purpose |
 |---|---|
-| `01_data_curation.py` | ChEMBL query, filtering, structure standardisation, pIC50 conversion |
-| `02_feature_generation.py` | Morgan fingerprints (ECFP4) and RDKit 2D descriptor generation |
-| `03_model_benchmarking.py` | Repeated 5-fold CV benchmark of 5 algorithms × 3 feature sets |
-| `04_validation.py` | Nested CV, held-out test evaluation, y-scrambling permutation test |
-| `05_prospective_predictions.py` | pIC50 predictions + applicability domain for 6 target compounds |
-| `06_physicochemical_profiling.py` | QED, Lipinski, Veber profiling for 6 target compounds |
-| `data/htert_curated_dataset.csv` | Final curated dataset (616 compounds, pIC50 4.03–8.34) |
-| `requirements.txt` | Python package dependencies |
+| `scripts/compounds.py` | Single source of truth for the six target compounds |
+| `scripts/00_verify_smiles.py` | Verifies each structure against PubChem by InChIKey |
+| `scripts/01_data_curation.py` | ChEMBL query, filtering, standardisation, assay metadata |
+| `scripts/02_feature_generation.py` | Morgan fingerprints, RDKit descriptors, Murcko scaffolds |
+| `scripts/03_benchmark_all_tuned.py` | 5 algorithms x 3 feature sets, identical tuning budget |
+| `scripts/04_scaffold_split.py` | Bemis-Murcko split against random split |
+| `scripts/05_validation.py` | Nested CV, held-out test, y-scrambling, importance |
+| `scripts/06_prospective_predictions.py` | Predictions, applicability domain, reliability curve |
+| `scripts/07_error_analysis.py` | Nearest neighbours, chemotype census, shrinkage |
+| `scripts/08_physicochemical_profiling.py` | QED, Lipinski, Veber |
+| `scripts/09_figures.py` | All figures at 600 dpi |
+| `data/htert_curated_dataset.csv` | Final curated dataset |
+| `slurm/` | Job scripts for a Slurm cluster |
 
 ---
 
-## Requirements
-
-Python 3.11 is recommended.
+## Installation
 
 ```bash
-pip install -r requirements.txt
+conda create -n htert python=3.11
+conda activate htert
+conda install -c conda-forge rdkit scikit-learn xgboost lightgbm \
+    numpy pandas scipy joblib matplotlib requests
+pip install chembl-webresource-client
 ```
 
-Key dependencies:
-- `chembl-webresource-client` — ChEMBL API access
-- `rdkit-pypi` — molecular informatics
-- `xgboost==3.2` — gradient boosting model
-- `lightgbm==4.6` — gradient boosting benchmark
-- `scikit-learn==1.9` — machine learning utilities
-- `numpy<2` — required for rdkit-pypi compatibility
-
----
-
-## Reproducing All Results
-
-Run scripts in order:
+To reproduce the published numbers exactly, use the pinned environment instead:
 
 ```bash
-python 01_data_curation.py
-python 02_feature_generation.py
-python 03_model_benchmarking.py
-python 04_validation.py        # Takes several hours — run overnight
-python 05_prospective_predictions.py
-python 06_physicochemical_profiling.py
+conda env create -f environment.yml
+conda activate htert
 ```
 
-All outputs are saved to the `data/` folder.
+On a cluster, `slurm/00_setup_env.sh` does this and writes both lock files.
 
 ---
 
-## Expected Outputs
+## Reproducing all results
 
-### Dataset (Script 1)
-- 616 unique compounds after curation
-- pIC50 range: 4.03 to 8.34
-- Mean ± SD: 5.48 ± 0.84, Median: 5.39
+```bash
+export PYTHONPATH=$PWD/scripts:$PYTHONPATH
+mkdir -p data logs figures
 
-### Model Performance (Script 4)
-- Nested CV R²: 0.508 ± 0.070
-- Held-out test R²: 0.533, RMSE: 0.507, MAE: 0.407
-- Y-scrambling permutation p-value: 0.020
+python scripts/00_verify_smiles.py          # needs internet
+python scripts/01_data_curation.py          # needs internet
+python scripts/02_feature_generation.py
+python scripts/03_benchmark_all_tuned.py    # slow, see note
+python scripts/04_scaffold_split.py
+python scripts/05_validation.py
+python scripts/06_prospective_predictions.py
+python scripts/07_error_analysis.py
+python scripts/08_physicochemical_profiling.py
+python scripts/09_figures.py
+```
 
-### Prospective Predictions (Table 1 of paper)
+Step 3 fits 15 cells x 60 configurations x 5 folds, which is 4,500 models. On a
+cluster, run it as a job array instead:
 
-| Compound | Pred. pIC50 | Pred. IC50 (nM) | Max Tanimoto | Domain |
-|---|---|---|---|---|
-| Allicin | 6.19 | 642.0 | 0.27 | Out |
-| EGCG | 5.76 | 1,752.7 | 1.00 | In (training) |
-| Quercetin | 5.74 | 1,805.7 | 0.44 | In |
-| Raltitrexed | 5.27 | 5,328.5 | 0.24 | Out |
-| BIBR1532 | 5.24 | 5,793.2 | 1.00 | In (training) |
-| Zidovudine | 5.12 | 7,526.6 | 0.46 | In |
+```bash
+sbatch slurm/benchmark_array.sbatch
+python scripts/03_benchmark_all_tuned.py --combine
+sbatch slurm/analysis.sbatch
+```
 
----
-
-## Reproducibility Notes
-
-The original analysis used **RDKit version 2026.03** (217 descriptors computed, 204 retained after filtering), producing a 2,252-dimensional union feature vector. Reproduction with `rdkit-pypi` on Python 3.11 yields **208 descriptors (195 retained)** and a 2,243-dimensional union vector due to differences in the RDKit descriptor set across versions.
-
-This version difference shifts the benchmark winner from XGBoost (CV R²=0.549 in the paper) to RandomForest (CV R²=0.533 in this reproduction) on the Union feature set. Both achieve comparable held-out performance. All dataset statistics, physicochemical profiles, and core conclusions are reproduced exactly.
-
-Additionally, the ChEMBL query returns 872 raw records in the current ChEMBL release versus 1,017 in the original analysis (ChEMBL release 37), reflecting new records added since the original query date. After filtering and standardisation, both queries yield the identical 616-compound curated dataset with matching pIC50 statistics.
-
-The y-scrambling null distribution (reproduction: mean R²=−0.041±0.047; paper: −0.390±0.072) differs due to the reduced descriptor set, but both confirm a genuine SAR (reproduction p=0.000, paper p=0.020). True-label test R² (reproduction: 0.546, paper: 0.533) is within expected variance from hyperparameter retuning with the different feature set.
-
-Prospective predictions differ from Table 1 due to the different descriptor set and model. Domain assignments agree for 5/6 compounds. Raltitrexed domain status differs (reproduction: In at threshold 0.272; paper: Out at threshold 0.31) due to different training compound fingerprint distributions. Core conclusions: allicin out-of-domain, quercetin and zidovudine most balanced in-domain candidates, are reproduced.
+Outputs land in `data/` and `figures/`.
 
 ---
 
-## Data Sources
+## Notes on reproducibility
 
-- **ChEMBL** (target CHEMBL2916, release 37): https://www.ebi.ac.uk/chembl/
-- **PubChem** (compound structures): https://pubchem.ncbi.nlm.nih.gov/
+**Software versions.** Descriptor counts from `rdkit.Chem.Descriptors.descList`
+change between RDKit releases, which changes the width of the feature vector
+and therefore the fitted model. The version used is recorded in
+`data/provenance_features.json` and pinned in `environment.yml`. Reproduction
+with a different RDKit release will give a different descriptor count and
+slightly different results.
 
-No newly generated experimental data are reported. All bioactivity data are sourced from publicly available databases.
+**ChEMBL release.** `01_data_curation.py` queries the live ChEMBL API and writes
+the release identifier to `data/provenance_curation.json`. Later releases return
+more records, so dataset size and model performance will drift from the
+published figures. The curated dataset as used in the manuscript is committed to
+`data/` so results can be reproduced without re-querying.
+
+**Randomness.** All splits, searches and permutations use a fixed seed
+(`RANDOM_STATE = 42` in `scripts/compounds.py`).
+
+**Structures.** The six target compounds are defined once, in
+`scripts/compounds.py`, and verified against PubChem by
+`00_verify_smiles.py`. Do not hard-code SMILES anywhere else.
+
+---
+
+## Data sources
+
+- ChEMBL, target CHEMBL2916: https://www.ebi.ac.uk/chembl/
+- PubChem, compound structures: https://pubchem.ncbi.nlm.nih.gov/
+
+No new experimental data are reported. All predictions are computational
+hypotheses and require experimental confirmation by TRAP assay or an equivalent
+biochemical method.
 
 ---
 
 ## License
 
-MIT License — see `LICENSE` file.
+MIT. See `LICENSE`.
 
 ---
 
 ## Citation
 
-If you use this code or dataset, please cite:
-
-> Iraqui, A. & Dang, H. N. (2026). A Machine Learning QSAR Model for Predicting hTERT Telomerase Inhibitor Potency: ChEMBL Dataset Curation, Algorithm Benchmarking, and Prospective Application to Natural and Synthetic Anticancer Compounds. *ChemRxiv*. https://doi.org/10.26434/chemrxiv.15005669/v2
+> Iraqui, A. and Dang, H. N. (2026). A Machine Learning QSAR Model for Predicting
+> hTERT Telomerase Inhibitor Potency. *ChemRxiv*.
+> https://doi.org/10.26434/chemrxiv.15005669/v2

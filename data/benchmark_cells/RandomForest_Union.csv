@@ -1,0 +1,2 @@
+Algorithm,Features,CV_R2_mean,CV_R2_std,n_iter,inner_cv,best_params
+RandomForest,Union,0.5371329249661941,0.05910946697528452,60,5,"{""n_estimators"": 500, ""min_samples_split"": 5, ""min_samples_leaf"": 1, ""max_features"": 0.1, ""max_depth"": 20}"

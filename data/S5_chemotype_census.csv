@@ -1,0 +1,6 @@
+pattern,n_training,pct_training,target_matches
+"alpha,beta-unsaturated amide",11,2.2,True
+benzoic acid on aromatic ring,8,1.6,True
+naphthalene,19,3.9,True
+furanose (nucleoside-like) ring,37,7.5,False
+acrylamide AND naphthalene,5,1.0,True

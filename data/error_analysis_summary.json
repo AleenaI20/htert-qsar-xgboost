@@ -1,0 +1,41 @@
+{
+  "target": "BIBR1532",
+  "predicted_pIC50": 5.12,
+  "measured_pIC50": 6.55,
+  "neighbour_mean_k5": 5.45,
+  "dataset_mean": 5.482428965492757,
+  "shrinkage_slope": 0.573934869672675,
+  "held_out_slope_from_validation": 0.573934869672675,
+  "chemotype_census": [
+    {
+      "pattern": "alpha,beta-unsaturated amide",
+      "n_training": 11,
+      "pct_training": 2.2,
+      "target_matches": true
+    },
+    {
+      "pattern": "benzoic acid on aromatic ring",
+      "n_training": 8,
+      "pct_training": 1.6,
+      "target_matches": true
+    },
+    {
+      "pattern": "naphthalene",
+      "n_training": 19,
+      "pct_training": 3.9,
+      "target_matches": true
+    },
+    {
+      "pattern": "furanose (nucleoside-like) ring",
+      "n_training": 37,
+      "pct_training": 7.5,
+      "target_matches": false
+    },
+    {
+      "pattern": "acrylamide AND naphthalene",
+      "n_training": 5,
+      "pct_training": 1.0,
+      "target_matches": true
+    }
+  ]
+}
