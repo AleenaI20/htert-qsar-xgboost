@@ -123,8 +123,9 @@ def main():
     pred_te = np.load(DATA / "y_test_pred.npy")
     edges = [0.0, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0]
     rows = []
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        m = (sim_te >= lo) & (sim_te < hi)
+    for k, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+        last = (k == len(edges) - 2)
+        m = (sim_te >= lo) & ((sim_te <= hi) if last else (sim_te < hi))
         if m.sum() == 0:
             continue
         err = obs_te[m] - pred_te[m]
