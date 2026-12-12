@@ -13,3 +13,4 @@ logs/
 __pycache__/
 *.pyc
 data/scaffold_test_*.npy
+verify_smiles_report.json
