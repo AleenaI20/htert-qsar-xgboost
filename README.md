@@ -112,7 +112,7 @@ deviation near 0.06, so they are not reliably distinguishable.
 |---|---|
 | Nested cross-validation R-squared | 0.525 +/- 0.054 |
 | Held-out R-squared, random split | 0.540 (RMSE 0.503, MAE 0.403) |
-| Held-out R-squared, scaffold split | 0.206 (RMSE 0.769, MAE 0.567) |
+| Held-out R-squared, scaffold split | 0.210 (RMSE 0.769, MAE 0.567) |
 | y-scrambling, 1,000 permutations | permuted R-squared -0.275 +/- 0.115; p < 0.001 |
 | Shrinkage slope, predicted on observed | 0.574 |
 
