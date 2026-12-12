@@ -52,5 +52,4 @@ pip freeze > requirements-lock.txt
 
 echo
 echo "Wrote environment.yml and requirements-lock.txt."
-echo "Commit BOTH. They replace the requirements.txt currently in the repo,"
-echo "which belongs to a different project (Flask, biopython, no rdkit)."
+echo "Commit both; they pin the environment used to produce the results."

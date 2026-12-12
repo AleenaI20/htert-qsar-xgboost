@@ -19,7 +19,7 @@ ChemRxiv preprint: [10.26434/chemrxiv.15005669/v2](https://doi.org/10.26434/chem
 | File | Purpose |
 |---|---|
 | `scripts/compounds.py` | Single source of truth for the six target compounds |
-| `scripts/00_verify_smiles.py` | Verifies each structure against PubChem by InChIKey |
+| `scripts/00_verify_smiles.py` | Confirms each structure against PubChem by InChIKey |
 | `scripts/01_data_curation.py` | ChEMBL query, filtering, standardisation, assay metadata |
 | `scripts/02_feature_generation.py` | Morgan fingerprints, RDKit descriptors, Murcko scaffolds |
 | `scripts/03_benchmark_all_tuned.py` | 5 algorithms x 3 feature sets, identical tuning budget |
@@ -177,8 +177,8 @@ published figures. The curated dataset as used in the manuscript is committed to
 (`RANDOM_STATE = 42` in `scripts/compounds.py`).
 
 **Structures.** The six target compounds are defined once, in
-`scripts/compounds.py`, and verified against PubChem by
-`00_verify_smiles.py`. Do not hard-code SMILES anywhere else.
+`scripts/compounds.py`, with SMILES and CIDs taken from PubChem and confirmed
+by `00_verify_smiles.py`. Every script imports them from there.
 
 ---
 

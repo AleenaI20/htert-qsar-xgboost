@@ -2,23 +2,16 @@
 06_prospective_predictions.py
 
 Predictions for the six target compounds, applicability-domain assessment,
-threshold sensitivity sweep, and the similarity-versus-error reliability curve.
+threshold sensitivity sweep and the similarity-versus-error reliability curve
+(Methods 2.3, Results 3.4).
 
-Changes against the original script:
-  - Structures come from compounds.py, the single source of truth. The original
-    script 05 and script 06 carried DIFFERENT SMILES for allicin, raltitrexed
-    and BIBR1532; run 00_verify_smiles.py before trusting any output here.
-  - The AD threshold is reported at the 5th, 10th and 20th percentiles, with
-    the domain call for each compound at each threshold. Referee 2 minor
-    comment 3 and Referee 4 comment 3 both ask for this justification.
-  - Held-out compounds are binned by maximum Tanimoto similarity to the
-    training set and RMSE is reported per bin. This is the analysis that
-    actually tests whether a similarity-only AD predicts reliability, which is
-    what Referee 4 comment 3 is really asking.
-  - Language: these are model-based prioritisations of previously characterised
-    compounds, not prospective discoveries (Referee 1 comment 4).
+Structures are imported from compounds.py. The applicability-domain threshold
+is reported at the 5th, 10th and 20th percentiles of the leave-one-out
+maximum-similarity distribution, with the domain call for each compound at each
+threshold. Held-out compounds are binned by maximum Tanimoto similarity to the
+training set and RMSE is reported per bin, which tests whether a
+similarity-only domain tracks prediction reliability.
 """
-
 import importlib
 import json
 from pathlib import Path

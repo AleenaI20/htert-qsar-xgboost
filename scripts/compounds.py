@@ -1,9 +1,10 @@
-"""Single source of truth for the six target compounds.
-
-SMILES and CIDs taken from PubChem. Verified by 00_verify_smiles.py.
-Do not hard-code structures anywhere else.
 """
+Target compounds for the model-based prioritisation (Methods 2.5).
 
+SMILES and PubChem CIDs are the PubChem records for each compound;
+00_verify_smiles.py confirms them by InChIKey. Every script that needs these
+structures imports them from here.
+"""
 COMPOUNDS = {
     "Allicin": (
         65036,

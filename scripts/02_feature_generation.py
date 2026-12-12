@@ -1,18 +1,12 @@
 """
 02_feature_generation.py
 
-Morgan fingerprints (ECFP4) and RDKit 2D descriptors.
+Morgan fingerprints (ECFP4) and RDKit 2D descriptors (Methods 2.2).
 
-Changes against the original script:
-  - The descriptor counts are RECORDED, not asserted. The original hard-coded
-    the expectation of 217 total and 204 retained; those counts are
-    RDKit-version-dependent and cannot be assumed. Whatever this run produces
-    is what goes into Methods 2.2.
-  - The exact RDKit version is written to a provenance file, which resolves the
-    2023.09 / 2026.03 inconsistency in the manuscript.
-  - Bemis-Murcko scaffolds are computed here so 04 can split on them.
+Descriptor counts are recorded rather than assumed, since the set depends on
+the RDKit release; the version in use is written to a provenance file.
+Bemis-Murcko scaffolds are computed here for the scaffold split in 04.
 """
-
 import json
 from pathlib import Path
 

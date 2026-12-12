@@ -2,25 +2,17 @@
 05_validation.py
 
 Nested cross-validation, held-out evaluation, y-scrambling, permutation
-importance, and the production refit.
+importance and the production refit (Methods 2.3).
 
-Changes against the original script:
-  - The permutation p-value uses the add-one estimator,
-        p = (1 + #{R2_perm >= R2_true}) / (n_perm + 1)
-    The original used np.mean(perm >= true), which returns exactly 0.000 when
-    no permutation exceeds the true model. The manuscript reported 0.020, which
-    that formula cannot produce. Referee 4 comment 6 asks specifically how the
-    p-value was calculated; this is the answer, and it must be stated in
-    Methods 2.3.
-  - 1000 permutations with the tuned hyperparameters fixed (cheap), plus an
-    optional 50-permutation run with retuning inside each replicate.
-  - The scrambling permutes the training labels and scores the held-out set.
-    State this explicitly in Methods; the original code did it but the text
-    described something else.
-  - The production model is refit on ALL curated compounds, which Methods 2.3
-    claims but the original script never did.
+The permutation test permutes the training labels, refits with the optimised
+hyperparameters held fixed, and scores each permuted model against the
+unpermuted held-out set. The p-value uses the add-one estimator,
+
+    p = (1 + #{R2_perm >= R2_true}) / (n_perm + 1),
+
+which bounds the attainable value below by 1/(n_perm + 1). The production model
+is refit on all curated compounds.
 """
-
 import argparse
 import importlib
 import json
@@ -115,7 +107,7 @@ def main():
 
     # Shrinkage: slope of predicted on observed. Below 1 means predictions are
     # pulled toward the dataset mean, which is the global version of the
-    # BIBR1532 underprediction (Referee 1 comments 5 and 9).
+    # BIBR1532 underprediction discussed in Section 4.
     slope, intercept = np.polyfit(y_te, pred_te, 1)
     print(f"  shrinkage slope (pred ~ obs) = {slope:.3f}  intercept = {intercept:.3f}")
 

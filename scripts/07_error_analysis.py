@@ -1,23 +1,16 @@
 """
 07_error_analysis.py
 
-Evidence for the BIBR1532 underprediction, rather than assertion.
+Diagnostics for the BIBR1532 prediction error (Discussion).
 
-Referee 1 comments 5 and 9, Referee 2 comment 4 and Referee 4 comment 7 all
-say the same thing: the manuscript attributes the underprediction to chemotype
-sparsity but does not demonstrate it. This script produces three pieces of
-evidence:
-
+Produces three pieces of evidence:
   1. BIBR1532's nearest training neighbours, with their similarities and
-     measured potencies. If the prediction sits near their mean, the model is
-     doing neighbour averaging, which is the claimed mechanism.
-  2. A census of how many training compounds share the non-nucleoside
-     chemotype, which quantifies "underrepresented".
+     measured potencies.
+  2. A census of how many training compounds carry each structural motif of the
+     non-nucleoside chemotype.
   3. The global shrinkage slope and the error-versus-potency profile across the
-     whole held-out set, showing that mean reversion affects every extreme
-     compound, not BIBR1532 alone.
+     held-out set, showing that mean reversion affects every extreme compound.
 """
-
 import json
 from pathlib import Path
 

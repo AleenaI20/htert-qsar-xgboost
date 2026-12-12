@@ -1,14 +1,9 @@
 """
 08_physicochemical_profiling.py
 
-QED, Lipinski and Veber profiling for the six target compounds (Table 2).
-
-Change against the original script: structures are imported from compounds.py
-rather than hard-coded a second time. The original hard-coded a second SMILES
-dictionary here, which disagreed with the one in the predictions script for
-allicin, raltitrexed and BIBR1532.
+QED, Lipinski and Veber profiling for the six target compounds (Methods 2.4,
+Table 2). Structures are imported from compounds.py.
 """
-
 import json
 from pathlib import Path
 
@@ -61,8 +56,8 @@ print("=== Table 2 ===")
 print(df.to_string(index=False))
 print("\nQED ranking: " + " > ".join(
     f"{r.Compound} ({r.QED})" for r in df.itertuples()))
-print("\nThe Formula column is a check: compare each against PubChem for the "
-      "CID shown. A mismatch means compounds.py still holds a wrong structure.")
+print("\nThe Formula column can be checked against the PubChem record for "
+      "the CID shown; 00_verify_smiles.py performs this check automatically.")
 
 with open(DATA / "physicochemical_profiles.json", "w") as fh:
     json.dump(df.to_dict(orient="records"), fh, indent=2)

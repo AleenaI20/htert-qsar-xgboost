@@ -1,17 +1,14 @@
 """
 04_scaffold_split.py
 
-Bemis-Murcko scaffold split, compared head to head against the random split.
+Bemis-Murcko scaffold split, compared head to head against the random split at
+the same 80:20 ratio (Methods 2.3, Table 3).
 
-This is the fix for Referee 1 comment 2, Referee 2 comment 2 and Referee 4
-comment 2, all of which ask the same thing. Expect the scaffold-split R2 to be
-materially lower than the random-split R2. That is the honest number and it is
-the one that belongs in the Abstract as the generalization estimate.
-
-The gap between the two also quantifies, directly, the failure mode that the
-BIBR1532 underprediction illustrates anecdotally.
+Whole scaffold groups are assigned to the training partition until the quota is
+reached, so no core appears in both partitions and every test compound presents
+an unseen scaffold. Hyperparameters are optimised independently within each
+training partition.
 """
-
 import json
 from collections import defaultdict
 from pathlib import Path

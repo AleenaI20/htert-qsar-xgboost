@@ -1,26 +1,20 @@
 """
 03_benchmark_all_tuned.py
 
-Factorial benchmark of 5 algorithms x 3 feature representations, with an
-IDENTICAL hyperparameter search budget for every cell.
+Factorial benchmark of 5 algorithms x 3 feature representations (Methods 2.3).
 
-This is the fix for Referee 1 comment 3. The original script 03 evaluated all
-five algorithms at library defaults, and only XGBoost was subsequently tuned in
-script 04. The conclusion that XGBoost is the optimal architecture was
-therefore a comparison between one tuned model and four untuned ones.
-
-Every cell here gets RandomizedSearchCV with the same n_iter and the same inner
-CV. The reported score is the best mean CV R2 for that cell. Note in Methods
-that this score is selection-optimistic in the same way for every cell, so it
-is valid for ranking; the unbiased generalization estimate comes from the
-nested CV in 05_validation.py.
+Every algorithm-by-feature combination receives an identical hyperparameter
+budget: randomised search over the same number of configurations under the same
+inner cross-validation. The reported score is the best mean cross-validated R2
+for that cell. Because the same selection procedure is applied to every cell,
+the score is comparable across cells; the unbiased generalisation estimate
+comes from the nested cross-validation in 05_validation.py.
 
 Run as a Slurm array (one task per cell) or serially:
     python 03_benchmark_all_tuned.py            # all 15 cells
     python 03_benchmark_all_tuned.py --cell 7   # one cell, for job arrays
     python 03_benchmark_all_tuned.py --combine  # merge per-cell CSVs
 """
-
 import argparse
 import json
 from pathlib import Path

@@ -2,23 +2,16 @@
 01_data_curation.py
 
 ChEMBL retrieval, filtering, standardisation and aggregation for the hTERT
-QSAR dataset. Rewritten for the RSC Advances revision.
+QSAR dataset (Methods 2.1).
 
-Changes against the original script:
-  - The standard_relation filter is applied CLIENT-SIDE, not in the query, so
-    the record-count audit trail in Results 3.1 is reproducible step by step.
-    (Original bug: the query passed standard_relation='=', so the number
-    printed as "raw records retrieved" was already filtered.)
-  - Assay metadata is retrieved and saved (assay_chembl_id, assay_type,
-    assay_description, bao_label, target_organism). Referee 2 comment 5 and
-    Referee 4 comment 1 cannot be answered without this.
-  - The intra-compound pIC50 standard deviation distribution is computed and
-    reported in full, not just its median.
-  - The ChEMBL release in use is recorded to a provenance file.
+The activity-relation filter is applied client-side so that the record counts
+reported in Results 3.1 reproduce step by step. Assay metadata is retained for
+the assay-composition analysis, the intra-compound pIC50 standard deviation
+distribution is reported in full, and the ChEMBL release in use is written to a
+provenance file.
 
-Needs internet. Run on an Explorer login node, not a compute node.
+Needs internet; run on a login node.
 """
-
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -136,7 +129,7 @@ record("after standardisation", len(df), f"{before - len(df)} failed to parse")
 df["pIC50"] = -np.log10(df["standard_value"].astype(float) * 1e-9)
 
 # --------------------------------------------------- assay heterogeneity (SI)
-# Referee 2 comment 5, Referee 4 comment 1.
+# Assay composition reported in Results 3.1 and Table S1.
 print("\nAssay composition of the filtered measurement set...")
 ASSAY_TYPE_NAMES = {
     "B": "Binding", "F": "Functional", "A": "ADME",
@@ -189,7 +182,7 @@ agg = df.groupby("std_smiles").agg(
 
 record("unique compounds after aggregation", len(agg))
 
-# Referee 2 comment 5: report the full replicate-variability distribution.
+# Full replicate-variability distribution, reported in Results 3.1.
 multi = agg[agg["n_measurements"] > 1]
 sd = multi["pIC50_sd"].dropna()
 print(f"\nCompounds measured more than once: {len(multi)}")
@@ -207,7 +200,7 @@ print(f"mean {agg['pIC50'].mean():.2f} +/- {agg['pIC50'].std():.2f}   "
       f"median {agg['pIC50'].median():.2f}")
 
 # ---------------------------------------------------------- biochemical set
-# Sensitivity analysis subset (Referee 4 comment 1).
+# Compounds with at least one direct telomerase measurement.
 telomerase_smiles = set(
     df.loc[df["assay_class"] == "Telomerase assay (TRAP or direct)", "std_smiles"])
 agg["in_telomerase_subset"] = agg["std_smiles"].isin(telomerase_smiles)

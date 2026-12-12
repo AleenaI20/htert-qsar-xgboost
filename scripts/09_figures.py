@@ -1,14 +1,10 @@
 """
 09_figures.py
 
-Regenerates all manuscript figures at 600 dpi with larger fonts
-(Referee 2 minor comment 4). Also fixes the legend collision with the
-"7527 nM" label in Figure 5 by placing the legend outside the axes.
-
-Outputs both PNG (600 dpi) and PDF (vector) into figures/.
-RSC accepts .tif, .eps or .pdf at 600 dpi or greater; submit the PDFs.
+Generates all manuscript figures at 600 dpi, as vector PDFs and PNGs, into
+figures/. RSC accepts .tif, .eps or .pdf at 600 dpi or greater; submit the
+PDFs.
 """
-
 import json
 from pathlib import Path
 
@@ -179,7 +175,7 @@ def figure5():
                for l, c in cmap.items()]
     handles.append(plt.Line2D([], [], marker="D", color="black", ls="none",
                               label="Measured pIC$_{50}$"))
-    # Legend outside the axes: fixes the collision with the nM labels.
+    # Legend outside the axes so it cannot overlap the nM labels.
     ax.legend(handles=handles, loc="upper left",
               bbox_to_anchor=(1.02, 1), frameon=False)
     ax.set_title("Predicted hTERT inhibitory potency for the six compounds\n"
