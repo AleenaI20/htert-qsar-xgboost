@@ -86,6 +86,78 @@ Outputs land in `data/` and `figures/`.
 
 ---
 
+---
+
+## Results
+
+**Model selection.** Each of the fifteen algorithm-by-feature combinations
+received an identical budget of 60 randomised-search configurations under
+five-fold cross-validation. Best cross-validated R-squared:
+
+| Algorithm | Fingerprint | Descriptor | Union |
+|---|---|---|---|
+| XGBoost | 0.497 | 0.529 | **0.544** |
+| LightGBM | 0.469 | 0.523 | 0.543 |
+| Random forest | 0.510 | 0.520 | 0.537 |
+| SVR | 0.487 | 0.512 | 0.486 |
+| MLP | -0.174 | 0.161 | -0.449 |
+
+XGBoost on the union representation ranks first, but the three tree
+ensembles are separated by less than 0.01 against a fold-to-fold standard
+deviation near 0.06, so they are not reliably distinguishable.
+
+**Validation of the selected model.**
+
+| Measure | Value |
+|---|---|
+| Nested cross-validation R-squared | 0.525 +/- 0.054 |
+| Held-out R-squared, random split | 0.540 (RMSE 0.503, MAE 0.403) |
+| Held-out R-squared, scaffold split | 0.206 (RMSE 0.769, MAE 0.567) |
+| y-scrambling, 1,000 permutations | permuted R-squared -0.275 +/- 0.115; p < 0.001 |
+| Shrinkage slope, predicted on observed | 0.574 |
+
+The scaffold split assigns whole Bemis-Murcko groups so that no core
+appears in both partitions. The gap between the two held-out figures is the
+difference between interpolating among analogues and extrapolating to
+unseen scaffolds; the scaffold figure is the one to quote for novel
+chemistry.
+
+**Feature importance.** Physicochemical descriptors carry 68.0 +/- 2.3% of
+positive permutation importance across ten model refits, fingerprint bits
+the remainder. Only the two leading features are stable in identity:
+SlogP_VSA10 first and FP_1733 second in all ten replicates. Below those
+two, rankings do not reproduce. SlogP_VSA10 is also the strongest
+data-level correlate of potency (Spearman rho = +0.35, p = 7e-19).
+
+**Predictions for the six target compounds.** EGCG and BIBR1532 are in the
+training set, so their values are out-of-fold. Domain status is at the
+fifth percentile of the leave-one-out similarity distribution
+(threshold 0.272).
+
+| Compound | Pred. pIC50 | Pred. IC50 (nM) | Max Tanimoto | Domain |
+|---|---|---|---|---|
+| Allicin | 6.07 | 846 | 0.27 | Out |
+| Quercetin | 6.01 | 985 | 0.44 | In |
+| EGCG | 5.39 | 4,041 | 1.00 | In (training) |
+| Raltitrexed | 5.37 | 4,264 | 0.24 | Out |
+| Zidovudine | 5.36 | 4,361 | 0.45 | In |
+| BIBR1532 | 5.12 | 7,519 | 1.00 | In (training) |
+
+The lower four are within 0.3 log units of each other, below the model's
+own mean absolute error, so their ordering is not meaningful. Raising the
+domain threshold to the tenth percentile moves quercetin and zidovudine
+out of domain, so in-domain status for the non-training compounds is not
+robust.
+
+**Known limits of the representation.** Morgan fingerprints are generated
+without chirality and the RDKit 2D descriptors are stereochemistry-blind,
+so 44 compounds (7.1%) share a fingerprint with another compound, in 20
+groups; three groups span more than 1.0 log units. BIBR1532 sits in one of
+them: its E isomer (CHEMBL27323, pIC50 6.55) and Z isomer (CHEMBL282105,
+5.30) map to identical feature vectors. This imposes an RMSE floor of
+0.354 log units within the affected compounds, about 0.095 across the full
+dataset.
+
 ## Notes on reproducibility
 
 **Software versions.** Descriptor counts from `rdkit.Chem.Descriptors.descList`
