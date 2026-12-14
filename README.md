@@ -71,6 +71,7 @@ python scripts/06_prospective_predictions.py
 python scripts/07_error_analysis.py
 python scripts/08_physicochemical_profiling.py
 python scripts/09_figures.py
+python scripts/10_fingerprint_collisions.py
 ```
 
 `09_figures.py` needs the intermediate arrays in `data/*.npy`, which are gitignored.
@@ -198,6 +199,7 @@ by `00_verify_smiles.py`. Every script imports them from there.
 | data/feature_importance.csv, data/feature_direction.csv | Figure 4 |
 | data/S3_scaffold_vs_random.csv | Section 3.2 (not in the ESI) |
 | data/S5_*.csv | Discussion: BIBR1532 neighbours, chemotype census, shrinkage (not in the ESI) |
+| data/fingerprint_collisions.csv, data/fingerprint_collisions_summary.json | Discussion: fingerprint-collision analysis (44 compounds, 20 groups, RMSE floor 0.354) |
 
 The file prefixes S1 to S5 are internal and do not match the ESI numbering.
 

@@ -1,0 +1,15 @@
+{
+  "n_compounds": 616,
+  "n_unique_fingerprints": 592,
+  "n_affected_compounds": 44,
+  "pct_affected": 7.1,
+  "n_collision_groups": 20,
+  "groups_span_gt_0.5": 5,
+  "groups_span_gt_1.0": 3,
+  "largest_span": 2.0,
+  "irreducible_rmse_affected": 0.354,
+  "irreducible_rmse_full_dataset": 0.095,
+  "morgan_radius": 2,
+  "morgan_nbits": 2048,
+  "chirality_encoded": false
+}
