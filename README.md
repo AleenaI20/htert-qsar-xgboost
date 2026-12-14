@@ -73,6 +73,9 @@ python scripts/08_physicochemical_profiling.py
 python scripts/09_figures.py
 ```
 
+`09_figures.py` needs the intermediate arrays in `data/*.npy`, which are gitignored.
+Run steps 04 and 05 first.
+
 Step 3 fits 15 cells x 60 configurations x 5 folds, which is 4,500 models. On a
 cluster, run it as a job array instead:
 
@@ -179,6 +182,24 @@ published figures. The curated dataset as used in the manuscript is committed to
 **Structures.** The six target compounds are defined once, in
 `scripts/compounds.py`, with SMILES and CIDs taken from PubChem and confirmed
 by `00_verify_smiles.py`. Every script imports them from there.
+
+---
+
+## Mapping of output files to the manuscript
+
+| Repository file | Manuscript item |
+|---|---|
+| data/S1_assay_distribution.csv, data/S1_bao_distribution.csv | ESI Table S1 |
+| data/S2_benchmark_all_tuned.csv | ESI Table S3 |
+| data/ad_thresholds.json | ESI Table S4(a) |
+| data/S4_ad_reliability_curve.csv | ESI Table S4(b) and Figure S1 |
+| data/prospective_predictions.csv | Main Table 1 and Figure 5 |
+| data/physicochemical_profiles.csv | Main Table 2 |
+| data/feature_importance.csv, data/feature_direction.csv | Figure 4 |
+| data/S3_scaffold_vs_random.csv | Section 3.2 (not in the ESI) |
+| data/S5_*.csv | Discussion: BIBR1532 neighbours, chemotype census, shrinkage (not in the ESI) |
+
+The file prefixes S1 to S5 are internal and do not match the ESI numbering.
 
 ---
 

@@ -20,8 +20,8 @@ FIG.mkdir(exist_ok=True)
 
 plt.rcParams.update({
     "figure.dpi": 600, "savefig.dpi": 600,
-    "font.size": 11, "axes.titlesize": 12, "axes.labelsize": 11,
-    "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9,
+    "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
+    "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
     "axes.spines.top": False, "axes.spines.right": False,
     "savefig.bbox": "tight",
 })
@@ -37,11 +37,12 @@ def save(fig, stem):
 # ---------------------------------------------------------------- Figure 1
 def figure1():
     df = pd.read_csv(DATA / "htert_curated_dataset.csv")
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    fig, ax = plt.subplots(1, 2, figsize=(6.5, 2.6))
     ax[0].hist(df["pIC50"], bins=30, color="#4878A8", edgecolor="white")
     med = df["pIC50"].median()
     ax[0].axvline(med, color="#C44E52", ls="--", lw=2)
-    ax[0].annotate(f"median {med:.2f}", xy=(med, ax[0].get_ylim()[1] * 0.92),
+    ax[0].set_ylim(0, ax[0].get_ylim()[1] * 1.15)
+    ax[0].annotate(f"median {med:.2f}", xy=(med, ax[0].get_ylim()[1] * 0.95),
                    xytext=(6, 0), textcoords="offset points", color="#C44E52")
     ax[0].set_xlabel("pIC$_{50}$  ($-$log$_{10}$ IC$_{50}$ [M])")
     ax[0].set_ylabel("Compounds")
@@ -64,7 +65,7 @@ def figure2():
     order = mat.max(axis=1).sort_values(ascending=False).index
     mat = mat.loc[order]
 
-    fig, ax = plt.subplots(figsize=(7.5, 5.5))
+    fig, ax = plt.subplots(figsize=(5.5, 4.0))
     im = ax.imshow(mat.values, cmap="viridis", aspect="auto")
     ax.set_xticks(range(mat.shape[1]), mat.columns)
     ax.set_yticks(range(mat.shape[0]), mat.index)
@@ -90,7 +91,7 @@ def figure3():
     perm = np.load(DATA / "yscramble_fixed.npy")
     s = json.load(open(DATA / "validation_summary.json"))
 
-    fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=(6.5, 2.8))
     ax[0].scatter(obs, pred, s=26, alpha=.65, color="#4878A8",
                   edgecolor="none")
     lims = [min(obs.min(), pred.min()) - .2, max(obs.max(), pred.max()) + .2]
@@ -112,7 +113,8 @@ def figure3():
                   label=f"True model ($R^2$={h['R2']:.3f})")
     ax[1].set_xlabel("Held-out $R^2$")
     ax[1].set_ylabel("Count")
-    ax[1].set_title(f"y-scrambling null (p = {ys['p_value']:.4f})")
+    ax[1].set_title(f"y-scrambling null (p = 1/{len(perm) + 1})")
+    ax[1].set_ylim(0, ax[1].get_ylim()[1] * 1.4)
     ax[1].legend(loc="upper center", frameon=False)
     save(fig, "fig3_validation_report")
 
@@ -122,7 +124,8 @@ def figure4():
     imp = pd.read_csv(DATA / "feature_importance.csv").head(15)
     direc = pd.read_csv(DATA / "feature_direction.csv")
 
-    fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.2))
+    fig, ax = plt.subplots(1, 2, figsize=(7.0, 3.8))
+    fig.subplots_adjust(wspace=0.6)
     colors = ["#DD8452" if k == "Fingerprint bit" else "#4878A8"
               for k in imp["Kind"]]
     ypos = np.arange(len(imp))[::-1]
@@ -139,12 +142,14 @@ def figure4():
     d = direc.sort_values("spearman_rho", ascending=False)
     yp = np.arange(len(d))[::-1]
     ax[1].barh(yp, d["spearman_rho"],
-               color=["#55A868" if v > 0 else "#C44E52" for v in d["spearman_rho"]])
+               color=["#999999" if pv >= 0.05
+                      else ("#55A868" if v > 0 else "#C44E52")
+                      for v, pv in zip(d["spearman_rho"], d["p"])])
     ax[1].set_yticks(yp, d["Feature"])
     ax[1].axvline(0, color="black", lw=.8)
     ax[1].set_xlabel("Spearman $\\rho$ with pIC$_{50}$")
     ax[1].set_title("Direction of leading descriptors\n"
-                    "(green $\\uparrow$ potency, red $\\downarrow$ potency)")
+                    "(green higher potency, red lower, grey $p \\geq 0.05$)")
     save(fig, "fig4_feature_importance")
 
 
@@ -155,23 +160,25 @@ def figure5():
     cmap = {"In (training)": "#55A868", "In": "#4878A8", "Out": "#C44E52"}
     colors = [cmap.get(s, "#999999") for s in df["Domain_p5"]]
 
-    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    fig, ax = plt.subplots(figsize=(6.5, 3.4))
     ypos = np.arange(len(df))
     ax.barh(ypos, df["Pred_pIC50"], color=colors)
     ax.set_yticks(ypos, df["Compound"])
     ax.set_xlabel("Predicted pIC$_{50}$  (higher = more potent)")
-    ax.set_xlim(0, max(8.5, df["Pred_pIC50"].max() + 1.5))
+    ax.set_xlim(0, 8)
 
     for i, r in enumerate(df.itertuples()):
-        ax.text(r.Pred_pIC50 + .12, i, f"{r.Pred_IC50_nM:,.0f} nM",
-                va="center", fontsize=9)
+        ax.text(7.8, i, f"{r.Pred_IC50_nM:,.0f} nM",
+                va="center", ha="right", fontsize=7)
         if pd.notna(r.Measured_pIC50):
             ax.plot(r.Measured_pIC50, i, marker="D", color="black",
                     markersize=7, zorder=5)
             ax.plot([r.Pred_pIC50, r.Measured_pIC50], [i, i],
                     ls=":", color="black", lw=1, zorder=4)
 
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c, label=l)
+    names = {"In (training)": "In training set", "In": "In domain",
+             "Out": "Out of domain"}
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c, label=names[l])
                for l, c in cmap.items()]
     handles.append(plt.Line2D([], [], marker="D", color="black", ls="none",
                               label="Measured pIC$_{50}$"))
@@ -189,9 +196,12 @@ def figureS1():
     if not p.exists():
         return
     rel = pd.read_csv(p)
-    fig, ax = plt.subplots(figsize=(7, 4.6))
+    fig, ax = plt.subplots(figsize=(4.9, 3.4))
     centres = (rel["sim_low"] + rel["sim_high"]) / 2
-    ax.plot(centres, rel["RMSE"], marker="o", color="#4878A8")
+    ax.plot(centres, rel["RMSE"], marker="o", linestyle="none",
+            color="#4878A8")
+    ax.set_xticks(centres, [f"{lo:.1f}-{hi:.1f}" for lo, hi in
+                            zip(rel["sim_low"], rel["sim_high"])])
     for x, r in zip(centres, rel.itertuples()):
         ax.annotate(f"n={r.n}", (x, r.RMSE), textcoords="offset points",
                     xytext=(0, 8), ha="center", fontsize=8)
