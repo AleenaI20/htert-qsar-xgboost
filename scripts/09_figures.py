@@ -41,7 +41,8 @@ def figure1():
     ax[0].hist(df["pIC50"], bins=30, color="#4878A8", edgecolor="white")
     med = df["pIC50"].median()
     ax[0].axvline(med, color="#C44E52", ls="--", lw=2)
-    ax[0].annotate(f"median {med:.2f}", xy=(med, ax[0].get_ylim()[1] * 0.92),
+    ax[0].set_ylim(0, ax[0].get_ylim()[1] * 1.15)
+    ax[0].annotate(f"median {med:.2f}", xy=(med, ax[0].get_ylim()[1] * 0.95),
                    xytext=(6, 0), textcoords="offset points", color="#C44E52")
     ax[0].set_xlabel("pIC$_{50}$  ($-$log$_{10}$ IC$_{50}$ [M])")
     ax[0].set_ylabel("Compounds")
@@ -113,6 +114,7 @@ def figure3():
     ax[1].set_xlabel("Held-out $R^2$")
     ax[1].set_ylabel("Count")
     ax[1].set_title(f"y-scrambling null (p = 1/{len(perm) + 1})")
+    ax[1].set_ylim(0, ax[1].get_ylim()[1] * 1.4)
     ax[1].legend(loc="upper center", frameon=False)
     save(fig, "fig3_validation_report")
 
